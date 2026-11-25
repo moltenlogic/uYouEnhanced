@@ -30,7 +30,7 @@ NSArray *NSUserDefaultsCopyKeys = @[
     kDisableLiveChatSection, kHidePremiumPromos, kHideHomeTab,
     kLowContrastMode, kClassicVideoPlayer, kDisableModernButtons,
     kDisableModernFlags, kEnableVersionSpoofer, kGoogleSignInPatch,
-    kEnableDynamicIslandFix, kAdBlockWorkaroundLite, kAdBlockWorkaround, kFixPlaybackIssues, kExternalDisplayPlayback, kHideMostRelevant,
+    kEnableDynamicIslandFix, kAdBlockWorkaroundLite, kAdBlockWorkaround, kFixPlaybackIssues, kExternalDisplayPlayback, kHideMostRelevant, kSubscriptionsFirst,
     kShortsProgressBar,
     kYTPremiumLogo, kDisableAnimatedYouTubeLogo, kCenterYouTubeLogo,
     kHideYouTubeLogo, kYTStartupAnimation, kDisableHints,

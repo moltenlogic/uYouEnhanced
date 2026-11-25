@@ -529,6 +529,7 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
     SWITCH(LOC(@"HIDE_SHORTS_IN_FEEDS"), LOC(@"HIDE_SHORTS_IN_FEEDS_DESC"), @"hideShortsCells");
     SWITCH(LOC(@"HIDE_MOST_RELEVANT"), LOC(@"HIDE_MOST_RELEVANT_DESC"), kHideMostRelevant);
 
+    SWITCH2(LOC(@"SUBSCRIPTIONS_FIRST"), LOC(@"SUBSCRIPTIONS_FIRST_DESC"), kSubscriptionsFirst);
     SWITCH2(LOC(@"HIDE_HOME_TAB"), LOC(@"RESTART_REQUIRED"), kHideHomeTab);
     SWITCH3(
         LOC(@"LOW_CONTRAST_MODE"),
