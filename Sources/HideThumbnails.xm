@@ -10,6 +10,7 @@
 
 #import "uYouPlus.h"
 #import "UYTLog.h"
+#import <YouTubeHeader/YTHotConfig.h>
 
 @interface ASNetworkImageNode : ASDisplayNode
 @end
@@ -34,6 +35,41 @@ static BOOL UYTIsVideoThumbnailURL(NSURL *url) {
         }
         self.backgroundColor = UIColor.blackColor;
         %orig(nil, YES);
+        return;
+    }
+    %orig;
+}
+%end
+
+// Pausing on a video in a feed starts a muted inline preview in place of its thumbnail, which
+// brings the picture straight back. With thumbnails hidden, switch that preview off at three
+// levels (signatures checked against the 21.41.5 binary): the feature flag, the feed controller's
+// own check, and the node that actually starts the player.
+@interface YTInlinePlaybackPlayerNodeView : UIView
+@end
+@interface YTInlineMutedPlaybackContainerController : NSObject
+@end
+
+%hook YTHotConfig
+- (BOOL)isInlineMutedEnabled {
+    return IS_ENABLED(kHideThumbnails) ? NO : %orig;
+}
+%end
+
+%hook YTInlineMutedPlaybackContainerController
+- (BOOL)isInlineMutedPlayBackEnabled {
+    return IS_ENABLED(kHideThumbnails) ? NO : %orig;
+}
+%end
+
+%hook YTInlinePlaybackPlayerNodeView
+- (void)startInlinePlaybackWithDescriptor:(id)descriptor {
+    if (IS_ENABLED(kHideThumbnails)) {
+        static NSInteger logBudget = 3;
+        if (logBudget > 0) {
+            logBudget--;
+            UYTDebugInfo(@"[Thumbnails] blocked inline feed preview");
+        }
         return;
     }
     %orig;
