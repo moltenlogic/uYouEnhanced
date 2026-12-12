@@ -317,6 +317,8 @@
 "SUBSCRIPTIONS_FIRST_DESC" = "Opens on Subscriptions and removes the Home and Shorts tabs, including YouTube's new icon-only bar. Restart required.";
 "HIDE_VIDEO_THUMBNAILS" = "Hide video thumbnails";
 "HIDE_VIDEO_THUMBNAILS_DESC" = "Shows a black tile instead of each video thumbnail, so you pick by title only. Channel pictures stay.";
+"COMPACT_THUMBNAIL_ROWS" = "Titles only (no black tiles)";
+"COMPACT_THUMBNAIL_ROWS_DESC" = "With thumbnails hidden, also removes the empty tile so each video is just its title row. Turn off to keep the black tiles. Restart required.";
 "CLEAN_DOWNLOADS_SCREEN" = "Simple downloads screen";
 "CLEAN_DOWNLOADS_SCREEN_DESC" = "Replaces the uYou downloads tab with one plain list: tap to play, swipe to delete or share. Turn off to get the original uYou screen back. Restart required.";
 "HIDE_MOST_RELEVANT" = "Hide \"Most relevant\" in Subscriptions";
