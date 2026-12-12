@@ -164,6 +164,7 @@ static NSString *const kFixPlaybackIssues = @"fixPlaybackIssues_enabled";
 static NSString *const kExternalDisplayPlayback = @"externalDisplayPlayback_enabled";
 static NSString *const kHideMostRelevant = @"hideMostRelevant_enabled";
 static NSString *const kSubscriptionsFirst = @"subscriptionsFirst_enabled";
+static NSString *const kHideThumbnails = @"hideVideoThumbnails_enabled";
 static NSString *const kYTPremiumLogo = @"ytPremiumLogo_enabled";
 static NSString *const kDisableAnimatedYouTubeLogo = @"disableAnimatedYouTubeLogo_enabled";
 static NSString *const kCenterYouTubeLogo = @"centerYouTubeLogo_enabled";
