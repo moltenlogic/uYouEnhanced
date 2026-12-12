@@ -531,6 +531,7 @@ NSString *cacheDescription = [NSString stringWithFormat:@"%@", GetCacheSize()];
 
     SWITCH2(LOC(@"SUBSCRIPTIONS_FIRST"), LOC(@"SUBSCRIPTIONS_FIRST_DESC"), kSubscriptionsFirst);
     SWITCH(LOC(@"HIDE_VIDEO_THUMBNAILS"), LOC(@"HIDE_VIDEO_THUMBNAILS_DESC"), kHideThumbnails);
+    SWITCH2(LOC(@"CLEAN_DOWNLOADS_SCREEN"), LOC(@"CLEAN_DOWNLOADS_SCREEN_DESC"), kCleanDownloadsScreen);
     SWITCH2(LOC(@"HIDE_HOME_TAB"), LOC(@"RESTART_REQUIRED"), kHideHomeTab);
     SWITCH3(
         LOC(@"LOW_CONTRAST_MODE"),
