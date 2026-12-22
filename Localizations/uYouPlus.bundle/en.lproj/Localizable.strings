@@ -315,6 +315,8 @@
 "HIDE_SHORTS_IN_FEEDS_DESC" = "Removes Shorts shelves from Home and Subscriptions. Same setting as uYou's Hide Shorts Cells.";
 "SUBSCRIPTIONS_FIRST" = "Subscriptions-first navigation";
 "SUBSCRIPTIONS_FIRST_DESC" = "Opens on Subscriptions and removes the Home and Shorts tabs, including YouTube's new icon-only bar. Restart required.";
+"DISABLE_FEED_PREVIEWS" = "No auto-playing previews in feeds";
+"DISABLE_FEED_PREVIEWS_DESC" = "Stops videos from starting to play on their own when you pause on them while scrolling. Thumbnails stay as still pictures. Restart required.";
 "HIDE_VIDEO_THUMBNAILS" = "Hide video thumbnails";
 "HIDE_VIDEO_THUMBNAILS_DESC" = "Shows a black tile instead of each video thumbnail, so you pick by title only. Channel pictures stay.";
 "COMPACT_THUMBNAIL_ROWS" = "Titles only (no black tiles)";

@@ -166,8 +166,9 @@ static void UYTCollapseThumbnails(ASDisplayNode *cell) {
 }
 %end
 
-// Pausing on a video in a feed starts a muted inline preview in place of its thumbnail, which
-// brings the picture straight back. With thumbnails hidden, switch that preview off at three
+// Pausing on a video in a feed starts a muted inline preview in place of its thumbnail. That is
+// its own setting (kDisableFeedPreviews), separate from hiding thumbnails: the still thumbnail
+// stays, it just never starts playing. Switched off at three
 // levels (signatures checked against the 21.41.5 binary): the feature flag, the feed controller's
 // own check, and the node that actually starts the player.
 @interface YTInlinePlaybackPlayerNodeView : UIView
@@ -177,19 +178,19 @@ static void UYTCollapseThumbnails(ASDisplayNode *cell) {
 
 %hook YTHotConfig
 - (BOOL)isInlineMutedEnabled {
-    return IS_ENABLED(kHideThumbnails) ? NO : %orig;
+    return IS_ENABLED(kDisableFeedPreviews) ? NO : %orig;
 }
 %end
 
 %hook YTInlineMutedPlaybackContainerController
 - (BOOL)isInlineMutedPlayBackEnabled {
-    return IS_ENABLED(kHideThumbnails) ? NO : %orig;
+    return IS_ENABLED(kDisableFeedPreviews) ? NO : %orig;
 }
 %end
 
 %hook YTInlinePlaybackPlayerNodeView
 - (void)startInlinePlaybackWithDescriptor:(id)descriptor {
-    if (IS_ENABLED(kHideThumbnails)) {
+    if (IS_ENABLED(kDisableFeedPreviews)) {
         static NSInteger logBudget = 3;
         if (logBudget > 0) {
             logBudget--;
@@ -203,11 +204,18 @@ static void UYTCollapseThumbnails(ASDisplayNode *cell) {
 
 %ctor {
     NSUserDefaults *defaults = [NSUserDefaults standardUserDefaults];
-    if ([defaults objectForKey:kHideThumbnails] == nil) {
-        [defaults setBool:YES forKey:kHideThumbnails];
+    // Thumbnails are shown by default. Builds 11 to 14 switched hiding on by default, so undo
+    // that once; after this the switch in settings is left alone.
+    static NSString * const migrated = @"uyt_thumbnailDefaultsV2";
+    if (![defaults boolForKey:migrated]) {
+        [defaults setBool:NO forKey:kHideThumbnails];
+        [defaults setBool:YES forKey:migrated];
     }
     if ([defaults objectForKey:kCompactThumbnails] == nil) {
         [defaults setBool:YES forKey:kCompactThumbnails];
+    }
+    if ([defaults objectForKey:kDisableFeedPreviews] == nil) {
+        [defaults setBool:YES forKey:kDisableFeedPreviews];
     }
     %init;
 }
